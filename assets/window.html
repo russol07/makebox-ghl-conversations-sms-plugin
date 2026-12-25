@@ -1,0 +1,590 @@
+<!doctype html> <meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Conversations & SMS</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --a: #7c3aed;
+    --bg: light-dark(#fff, #1c1c1b);
+    --ink: light-dark(#1a1917, #f2f1ee);
+    --mute: light-dark(#66635d, #b3b0a9);
+    --line: light-dark(#e3e0d9, #3b3a38);
+    --soft: light-dark(#f7f6f3, #282726);
+    --d: light-dark(#7c3aed, #a78bfa);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      15px/1.5 system-ui,
+      sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  h2 {
+    font-size: 15px;
+    line-height: 1.35;
+    margin: 0;
+  }
+  p {
+    margin: 0;
+  }
+  .m {
+    color: var(--mute);
+    font-size: 14px;
+  }
+  .r {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  button {
+    font:
+      600 15px system-ui,
+      sans-serif;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.go {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  button[aria-pressed="true"] {
+    border-color: var(--d);
+    box-shadow: inset 0 0 0 1px var(--d);
+  }
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .t {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 14px;
+  }
+  .t b {
+    font-weight: 500;
+    color: var(--mute);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    margin-top: 12px;
+    padding: 10px;
+    font:
+      14px/1.5 system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .hd {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .av {
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #7c3aed;
+    color: #fff;
+    font-weight: 600;
+  }
+  .op {
+    border-left: 4px solid var(--d);
+    background: var(--soft);
+    border-radius: 4px 10px 10px 4px;
+    padding: 10px 14px;
+    margin-top: 14px;
+  }
+  .op ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+  }
+  .th {
+    margin: 14px -18px 0;
+    padding: 4px 18px 14px;
+    max-height: 470px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .dy {
+    align-self: center;
+    color: var(--mute);
+    font-size: 12px;
+    margin: 12px 0 4px;
+  }
+  .b {
+    max-width: 80%;
+    padding: 8px 13px;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .in {
+    align-self: flex-start;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 4px;
+  }
+  .out {
+    align-self: flex-end;
+    background: #7c3aed;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .out.wait,
+  .out.bad {
+    background: none;
+    color: inherit;
+    border: 2px dashed var(--d);
+  }
+  .out.bad {
+    border-style: solid;
+    border-color: light-dark(#b42318, #ff9b8f);
+  }
+  .note {
+    align-self: stretch;
+    max-width: none;
+    border: 1px dashed light-dark(#a16207, #eab308);
+    background: light-dark(#fefce8, #2b2612);
+    border-radius: 10px;
+    margin: 6px 0 0;
+  }
+  .note b {
+    display: block;
+    font-size: 12px;
+  }
+  .call {
+    align-self: center;
+    max-width: 90%;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    margin: 6px 0 0;
+  }
+  .mt {
+    font-size: 12px;
+    color: var(--mute);
+    margin: 0 4px 7px;
+  }
+  .mt.o {
+    align-self: flex-end;
+  }
+  .mt.n {
+    align-self: flex-start;
+  }
+  .mt.x {
+    color: light-dark(#b42318, #ff9b8f);
+    font-weight: 600;
+  }
+  .sg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 14px;
+    padding: 4px;
+    background: var(--soft);
+    border-radius: 12px;
+  }
+  .sg button {
+    border-color: transparent;
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  .sg button[aria-pressed="true"] {
+    background: var(--bg);
+  }
+  .tp {
+    gap: 6px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .tp button {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0 12px;
+  }
+  input[type="text"] {
+    width: 100%;
+    height: 44px;
+    margin-top: 10px;
+    padding: 0 10px;
+    font:
+      15px system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  #tx {
+    font-size: 15px;
+    background: var(--bg);
+    min-height: 96px;
+    margin-top: 10px;
+    display: block;
+    field-sizing: content;
+  }
+  #tx.nt {
+    border: 1px dashed light-dark(#a16207, #eab308);
+    background: light-dark(#fefce8, #2b2612);
+  }
+  .ft {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+    font-size: 13px;
+    color: var(--mute);
+    margin-top: 4px;
+  }
+</style>
+<main>
+  <div class="hd">
+    <span class="av" id="av" aria-hidden="true"></span>
+    <div>
+      <h1 id="ti"></h1>
+      <p class="m" id="su"></p>
+    </div>
+  </div>
+  <div class="op" id="op"></div>
+  <div class="th" id="th" tabindex="0"></div>
+  <div class="sg" id="sg" role="group"></div>
+  <input type="text" id="sj" /><textarea id="tx"></textarea>
+  <div class="ft"><span id="wh"></span><span id="ct"></span></div>
+  <div class="r tp" id="tp"></div>
+  <div class="r tp" id="wn"></div>
+  <div class="r" id="act"></div>
+  <p class="m" id="say" role="status" style="margin-top: 10px"></p>
+</main>
+<script>
+  {
+    const D = /*DATA*/ {
+      "name": "Maya Rowe",
+      "summary": "Kitchen remodel. Maya wrote last.",
+      "contactId": "cont1",
+      "conversationId": "conv1",
+      "open": ["Price with oak doors", "Can work start before 1 February?"],
+      "messages": [
+        {
+          "day": "Mon 11 January",
+          "time": "9:12 am",
+          "from": "in",
+          "channel": "SMS",
+          "text": "Hi, we would like a quote for our kitchen. About 12 square meters."
+        },
+        {
+          "day": "Mon 11 January",
+          "time": "9:40 am",
+          "from": "out",
+          "channel": "SMS",
+          "text": "Hi Maya, happy to help. Can Dana call you today?",
+          "status": "delivered"
+        },
+        {
+          "day": "Mon 11 January",
+          "time": "2:05 pm",
+          "from": "call",
+          "channel": "Call",
+          "text": "Call with Dana, 6 min"
+        },
+        {
+          "day": "Mon 11 January",
+          "time": "2:15 pm",
+          "from": "note",
+          "by": "Dana",
+          "text": "Wants white fronts, maybe oak doors. Prefers calls before noon."
+        },
+        {
+          "day": "Tue 12 January",
+          "time": "10:30 am",
+          "from": "out",
+          "channel": "Email",
+          "text": "Your quote is attached. It is for white fronts.",
+          "status": "opened"
+        },
+        {
+          "day": "Wed 13 January",
+          "time": "8:47 am",
+          "from": "in",
+          "channel": "SMS",
+          "text": "Got it, thank you! What would it cost with oak doors? And can you start before February 1?"
+        }
+      ],
+      "channel": "SMS",
+      "drafts": {
+        "SMS":
+          "Hi Maya, good question. I am checking the price with oak doors and the start date with Dana. Is a call tomorrow at 10 am good for you?",
+        "Email": "",
+        "Comment": ""
+      },
+      "subject": "Re: Your kitchen quote",
+      "templates": [
+        {
+          "name": "Call me back",
+          "text": "Hi Maya, do you have a minute for a short call today?"
+        },
+        {
+          "name": "Visit reminder",
+          "text": "Hi Maya, a short reminder about our visit. Does the time still work for you?"
+        }
+      ],
+      "times": ["Tomorrow, 9 am", "Monday, 9 am"],
+      "labels": {
+        "note": "Nothing in your CRM changes until you confirm in the chat.",
+        "sent": "Your choice is in the message box. Send it to continue.",
+        "copied": "Copied. Paste it into the chat.",
+        "copyThis": "Copy this text into the chat.",
+        "open": "Still open",
+        "thread": "Conversation",
+        "SMS": "SMS",
+        "Email": "Email",
+        "WhatsApp": "WhatsApp",
+        "Comment": "Team comment",
+        "private": "Team comment, the customer does not see it",
+        "toCustomer": "Goes to the customer",
+        "subject": "Subject",
+        "text": "Your text",
+        "now": "Now",
+        "chars": "characters",
+        "parts": "SMS parts",
+        "part": "SMS part",
+        "saved": "Saved texts:",
+        "when": "Send:",
+        "delivered": "delivered",
+        "opened": "opened",
+        "read": "read",
+        "sentMessage": "sent, not confirmed",
+        "pending": "on its way",
+        "scheduled": "scheduled",
+        "clicked": "link clicked",
+        "opt_out": "customer opted out",
+        "failed": "not delivered",
+        "undelivered": "not delivered",
+        "use": "Use this answer",
+        "useNote": "Use this comment",
+        "empty": "Write a text first.",
+        "replyTo": "Answer to"
+      }
+    } /*END*/;
+    const $ = (s) => document.querySelector(s),
+      el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      },
+      n = (v) => (v == null ? "–" : Number(v).toLocaleString());
+    const send = async (t, only) => {
+      const s = $("#say");
+      if (!only && typeof sendPrompt === "function") {
+        sendPrompt(t);
+        s.textContent = D.labels.sent;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(t);
+        s.textContent = D.labels.copied;
+      } catch {
+        let a = $("#cp");
+        if (!a) {
+          a = el("textarea");
+          a.id = "cp";
+          a.setAttribute("aria-label", D.labels.copyThis);
+          s.after(a);
+        }
+        a.value = t;
+        a.select();
+        s.textContent = D.labels.copyThis;
+      }
+    };
+    const btn = (x, f, go) => {
+      const b = el("button", go ? "go" : "", x);
+      b.type = "button";
+      b.onclick = f;
+      return b;
+    };
+    const L = D.labels,
+      W = (x) => L[x] || x;
+    let ch = D.channel,
+      at = null;
+    const dr = { ...D.drafts };
+    $("#ti").textContent = D.name;
+    $("#su").textContent = D.summary;
+    $("#av").textContent = (D.name || "?")
+      .split(/\s+/)
+      .map((x) => [...x][0])
+      .slice(0, 2)
+      .join("");
+    if (D.open?.length) {
+      const u = el("ul");
+      u.append(...D.open.map((x) => el("li", "", x)));
+      $("#op").append(el("h2", "", L.open), u);
+    } else $("#op").hidden = true;
+    const th = $("#th");
+    th.setAttribute("aria-label", L.thread);
+    let dy;
+    (D.messages || []).forEach((m) => {
+      if (m.day !== dy) th.append(el("p", "dy", (dy = m.day)));
+      const f = m.from,
+        bad = /failed|undelivered|opt_out/.test(m.status || ""),
+        w = m.status === "scheduled";
+      if (f === "note") {
+        const b = el("div", "b note");
+        b.append(el("b", "", L.private), (m.by ? m.by + ": " : "") + (m.text || ""));
+        th.append(b, el("p", "mt n", m.time || ""));
+        return;
+      }
+      if (f === "call") {
+        th.append(el("p", "b call", (m.text || W(m.channel)) + (m.time ? " · " + m.time : "")));
+        return;
+      }
+      th.append(
+        el("p", "b " + (f === "out" ? "out" + (bad ? " bad" : w ? " wait" : "") : "in"), m.text || "–"),
+        el(
+          "p",
+          "mt " + (f === "out" ? "o" : "n") + (bad ? " x" : ""),
+          [W(m.channel), m.time, m.status && W(m.status === "sent" ? "sentMessage" : m.status)]
+            .filter(Boolean)
+            .join(" · ")
+        )
+      );
+    });
+    th.scrollTop = th.scrollHeight;
+    const tx = $("#tx"),
+      sj = $("#sj");
+    tx.setAttribute("aria-label", L.text);
+    sj.setAttribute("aria-label", L.subject);
+    sj.placeholder = L.subject;
+    sj.value = D.subject || "";
+    const G =
+      /^[\n\r !"#$%&'()*+,\-./0-9:;<=>?@A-Z_a-z¡£¤¥§¿ÄÅÆÇÉÑÖØÜßàäåæèéìñòöøùüΓΔΘΛΞΠΣΦΨΩ€\[\\\]^{|}~]*$/;
+    const cnt = () => {
+      const v = tx.value,
+        g = G.test(v),
+        z = g ? v.length + (v.match(/[€\[\\\]^{|}~]/g) || []).length : v.length,
+        p = z <= (g ? 160 : 70) ? 1 : Math.ceil(z / (g ? 153 : 67));
+      $("#ct").textContent =
+        [...v].length +
+        " " +
+        L.chars +
+        (ch === "SMS" && v ? ", " + p + " " + (p === 1 ? L.part : L.parts) : "");
+    };
+    const nt = () => ch === "Comment",
+      go = btn(
+        "",
+        () => {
+          const t = tx.value.trim();
+          t
+            ? send(
+                (nt() ? L.useNote : L.use) +
+                  ": " +
+                  D.name +
+                  " [" +
+                  D.contactId +
+                  "], " +
+                  W(ch) +
+                  (nt() ? "" : ", " + L.when + " " + (at || L.now)) +
+                  (ch === "Email" && sj.value.trim() ? "\n" + L.subject + ": " + sj.value.trim() : "") +
+                  "\n" +
+                  t
+              )
+            : ($("#say").textContent = L.empty);
+        },
+        1
+      );
+    const pick = (box, s) =>
+      [...box.children].find((b) => b.textContent === s)?.focus({ preventScroll: true });
+    const draw = () => {
+      const cs = [...new Set(Object.keys(dr))];
+      $("#sg").replaceChildren(
+        ...cs.map((c) => {
+          const b = btn(W(c), () => {
+            dr[ch] = tx.value;
+            ch = c;
+            draw();
+            pick($("#sg"), W(c));
+          });
+          b.setAttribute("aria-pressed", c === ch);
+          return b;
+        })
+      );
+      tx.value = dr[ch] || "";
+      tx.classList.toggle("nt", nt());
+      sj.hidden = ch !== "Email";
+      $("#wh").textContent = nt() ? L.private : L.toCustomer;
+      $("#tp").hidden = nt() || !D.templates?.length;
+      $("#tp").replaceChildren(
+        el("span", "m", L.saved),
+        ...(D.templates || []).map((t) =>
+          btn(t.name, () => {
+            tx.value = dr[ch] = t.text;
+            cnt();
+            tx.focus();
+          })
+        )
+      );
+      $("#wn").hidden = nt() || !D.times?.length;
+      $("#wn").replaceChildren(
+        el("span", "m", L.when),
+        ...[null, ...(D.times || [])].map((t) => {
+          const b = btn(t || L.now, () => {
+            at = t;
+            dr[ch] = tx.value;
+            draw();
+            pick($("#wn"), t || L.now);
+          });
+          b.setAttribute("aria-pressed", at === t);
+          return b;
+        })
+      );
+      go.textContent = nt() ? L.useNote : L.use;
+      cnt();
+    };
+    tx.oninput = () => {
+      dr[ch] = tx.value;
+      cnt();
+    };
+    $("#act").append(go);
+    draw();
+    $("#say").textContent = D.labels.note;
+  }
+</script>

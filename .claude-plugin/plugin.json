@@ -1,0 +1,32 @@
+{
+  "name": "makebox-ghl-conversations-sms",
+  "displayName": "Conversations & SMS for GoHighLevel",
+  "version": "0.1.0",
+  "description": "Open any GoHighLevel conversation in the chat: get a summary of the whole thread, answer by SMS, email or another channel, leave a comment for your team, use saved templates, schedule messages and export a period.",
+  "author": {
+    "name": "MakeBox AI",
+    "email": "sales@makebox.ai",
+    "url": "https://makebox.ai"
+  },
+  "homepage": "https://mcp.makebox.ai/account/about.html",
+  "repository": "https://github.com/russol07/makebox-ghl-conversations-sms-plugin",
+  "license": "LicenseRef-MakeBox-Proprietary",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://mcp.makebox.ai/account/privacy-ghl.html",
+  "termsOfServiceUrl": "https://mcp.makebox.ai/account/terms-ghl.html",
+  "supportUrl": "https://mcp.makebox.ai/account/support-ghl.html",
+  "keywords": [
+    "gohighlevel conversations",
+    "ghl sms",
+    "conversation summary",
+    "ghl inbox",
+    "sms templates",
+    "internal comments",
+    "schedule sms",
+    "export messages",
+    "gohighlevel",
+    "ghl",
+    "highlevel",
+    "makebox"
+  ]
+}
