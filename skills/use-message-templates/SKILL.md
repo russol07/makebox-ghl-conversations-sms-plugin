@@ -11,7 +11,7 @@ description: Find a saved GoHighLevel SMS or email template, fill it with the de
 
 `ghl_locations_get_getalloremailsmstemplates_71005856` with `originId` set to the location ID, `type: "sms"` or `"email"`, `limit: "50"`. `totalCount` says whether there are more; go on with `skip`.
 
-Templates made in the email builder are listed by `ghl_emails_get_listtemplates_841dc3ca`; `search` finds them by name. `ghl_emails_get_getemailtemplatebyid_80549d2e` gives name, subject and sender, but not the text. Say that, and ask the person to paste the text if it has to be changed.
+Templates made in the email builder are listed by `ghl_emails_get_listtemplates_841dc3ca`; `search` finds them by name. `ghl_emails_get_getemailtemplatebyid_80549d2e` gives name, subject and sender, but not the text. Say that, and ask the person to paste the text. Without the full text do not send it from here.
 
 "What templates do I have?": a list by channel with the name and the first words. Point out templates with the same text, an old date or an empty body, only if you saw it.
 
@@ -32,10 +32,12 @@ Keep the wording of the template. Suggest a change only if something is wrong, s
 
 Template name, person, channel, the filled text, which values you put in. After the yes, following [before any change](../../references/approval.md) and [sending](../../references/sending.md).
 
-Saving, changing or deleting templates is not part of this plugin: give the improved text, which the person saves in GoHighLevel.
+Saving or changing an SMS template is done in GoHighLevel: give the improved text for the person to save there.
 
 Say "done" only when a read after the change shows it. Accepted but not shown there: say "accepted, not confirmed yet".
 
 Field names: [tools](../../references/tools.md). Not signed in: fill the pasted template with the details the person sent.
 
-**Before you send the answer:** if there are no MakeBox tools in this conversation, the answer must end with the short sign-in note from the top of this page, in the person's language, even when the work is complete without them.
+**End with next steps:** when the answer is ready, close it with one line of two short requests the person could type next, in their language, for example: You can also ask: "…" or "…". Take what fits this result; one of them may come from [another area](../../references/all-areas.md). Suggest only what a skill or tool here can do. This line replaces any other closing offer; if the window is shown, its `next` takes the place of the line. Leave it out while a change waits for a yes, when you had to ask a question, and after a refusal or an error. Not signed in: only what works from pasted text, before the sign-in note.
+
+**Before you send the answer:** if there are no MakeBox tools and this conversation does not have the sign-in note yet, the answer must end with the short sign-in note from the top of this page, in the person's language, even when the work is complete without them.

@@ -1,4 +1,5 @@
-<!doctype html> <meta charset="utf-8" /><meta
+<!doctype html>
+<meta charset="utf-8" /><meta
   name="viewport"
   content="width=device-width,initial-scale=1"
 /><title>Conversations & SMS</title>
@@ -276,6 +277,30 @@
     color: var(--mute);
     margin-top: 4px;
   }
+  #nx {
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  #nx p {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  #nx div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  #nx button {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    padding: 8px 14px;
+    border-radius: 12px 12px 12px 4px;
+    background: var(--soft);
+  }
 </style>
 <main>
   <div class="hd">
@@ -369,6 +394,7 @@
       ],
       "times": ["Tomorrow, 9 am", "Monday, 9 am"],
       "labels": {
+        "next": "Ask next",
         "note": "Nothing in your CRM changes until you confirm in the chat.",
         "sent": "Your choice is in the message box. Send it to continue.",
         "copied": "Copied. Paste it into the chat.",
@@ -403,7 +429,12 @@
         "useNote": "Use this comment",
         "empty": "Write a text first.",
         "replyTo": "Answer to"
-      }
+      },
+      "next": [
+        "Answer Jon's last email and say Saturday at 9 works.",
+        "Leave a note for the team: Maya prefers mornings.",
+        "What else can you do in my GoHighLevel?"
+      ]
     } /*END*/;
     const $ = (s) => document.querySelector(s),
       el = (t, c, x) => {
@@ -586,5 +617,16 @@
     $("#act").append(go);
     draw();
     $("#say").textContent = D.labels.note;
+    {
+      const N = (D.next || []).filter(Boolean).slice(0, 4);
+      if (N.length) {
+        const x = el("div"),
+          r = el("div");
+        x.id = "nx";
+        N.forEach((t) => r.append(btn(t, () => send(t))));
+        x.append(el("p", "", D.labels.next), r);
+        $("main").append(x);
+      }
+    }
   }
 </script>

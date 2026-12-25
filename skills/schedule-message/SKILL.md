@@ -24,15 +24,17 @@ Messages that a workflow or a campaign will send later may not appear in the thr
 
 ## Cancel or change
 
-Show the text and the person, ask, and after the yes:
+Show the person, the text and the time it would go out, ask, and after the yes, following [before any change](../../references/approval.md):
 
 - SMS or chat: `ghl_conversations_delete_cancelascheduledmessage_b4af4d9f` with the message ID.
 - Email: `ghl_conversations_delete_cancelascheduledemailmessage_8c8fc05b` with `emailMessageId` from the send answer, else the ID in `meta.email.messageIds`. No ID found: say so and have the person cancel it in Conversations.
 
-Read the thread again to confirm. To change the text or the time, cancel first, check that it is gone, then schedule the new one. This order avoids two messages. If it already went out, say so; it cannot be taken back.
+Read the thread again to confirm. To change the text or the time, show the old and the new text and time together and get one yes for both steps. Then cancel first, check that it is gone, then schedule the new one. This order avoids two messages. If it already went out, say so; it cannot be taken back.
 
 Say "done" only when a read after the change shows it. Accepted but not shown there: say "accepted, not confirmed yet".
 
 Field names: [tools](../../references/tools.md). Not signed in: write the text and give the date and time to set in GoHighLevel.
 
-**Before you send the answer:** if there are no MakeBox tools in this conversation, the answer must end with the short sign-in note from the top of this page, in the person's language, even when the work is complete without them.
+**End with next steps:** when the answer is ready, close it with one line of two short requests the person could type next, in their language, for example: You can also ask: "…" or "…". Take what fits this result; one of them may come from [another area](../../references/all-areas.md). Suggest only what a skill or tool here can do. This line replaces any other closing offer; if the window is shown, its `next` takes the place of the line. Leave it out while a change waits for a yes, when you had to ask a question, and after a refusal or an error. Not signed in: only what works from pasted text, before the sign-in note.
+
+**Before you send the answer:** if there are no MakeBox tools and this conversation does not have the sign-in note yet, the answer must end with the short sign-in note from the top of this page, in the person's language, even when the work is complete without them.
