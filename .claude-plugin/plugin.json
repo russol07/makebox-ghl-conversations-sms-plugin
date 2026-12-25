@@ -2,7 +2,7 @@
   "name": "makebox-ghl-conversations-sms",
   "displayName": "Conversations & SMS for GoHighLevel",
   "version": "0.1.0",
-  "description": "Open any GoHighLevel conversation in the chat: get a summary of the whole thread, answer by SMS, email or another channel, leave a comment for your team, use saved templates, schedule messages and export a period. Includes the full MakeBox connection to GoHighLevel, not only conversations: contacts, calendars, deals, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all MakeBox plugins for GoHighLevel.",
+  "description": "Open any GoHighLevel conversation in the chat: get a summary of the whole thread, answer by SMS, email or another channel, leave a comment for your team, use saved templates, schedule messages and export a period. You get all MakeBox tools for GoHighLevel, not only conversations: more than 700 actions for contacts, calendars, deals, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
   "author": {
     "name": "MakeBox AI",
     "email": "sales@makebox.ai",
@@ -41,7 +41,16 @@
     "highlevel",
     "leadconnector",
     "gohighlevel mcp",
+    "ghl mcp",
     "gohighlevel ai",
+    "ghl ai",
+    "gohighlevel api",
+    "gohighlevel integration",
+    "gohighlevel automation",
+    "high level crm",
+    "agency crm",
+    "crm assistant",
+    "crm automation",
     "crm",
     "makebox"
   ]
